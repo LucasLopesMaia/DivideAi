@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DivideAí — entrar no evento</title>
+  <meta name="description" content="Divida os gastos da viagem com a galera." />
+  <link rel="icon" href="favicon.png" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1E1442;
+      background: linear-gradient(135deg, #6C3BFF, #A13CFF 55%, #FF4FA3); display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .card { background: #fff; border-radius: 28px; padding: 32px 24px; max-width: 380px; width: 100%; text-align: center; box-shadow: 0 20px 60px rgba(30,20,66,.3); }
+    h1 { margin: 0; font-size: 40px; letter-spacing: -1px; }
+    h1 span { color: #FF4FA3; }
+    p { color: #6B6390; line-height: 1.45; }
+    .code { font-size: 38px; font-weight: 800; letter-spacing: 8px; color: #6C3BFF; border: 2px dashed #E7E1FA; border-radius: 16px; padding: 12px; margin: 18px 0; }
+    .btn { display: block; text-decoration: none; font-weight: 800; font-size: 17px; border-radius: 16px; padding: 16px; margin-top: 12px; }
+    .primary { color: #fff; background: linear-gradient(135deg, #6C3BFF, #FF4FA3); }
+    .secondary { color: #6C3BFF; background: #EDE7FF; }
+    small { display: block; margin-top: 18px; color: #9A93BA; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Divide<span>Aí</span></h1>
+    <p id="intro">Racha a conta da viagem sem planilha e sem treta. 🏖️</p>
+    <div id="invite" class="hidden">
+      <p>Você foi chamado pra dividir os gastos de um evento!</p>
+      <div class="code" id="code"></div>
+      <a class="btn primary" id="open" href="#">Abrir no app</a>
+    </div>
+    <a class="btn secondary" id="download" href="https://github.com/__REPO__/releases/latest/download/DivideAi.apk">📲 Baixar o app (Android)</a>
+    <small id="hint">Depois de instalar, abra este link de novo ou digite o código no app.</small>
+  </div>
+  <script>
+    var params = new URLSearchParams(location.search);
+    var code = (params.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+    var apk = document.getElementById('download').href;
+    if (code) {
+      document.getElementById('invite').classList.remove('hidden');
+      document.getElementById('intro').classList.add('hidden');
+      document.getElementById('code').textContent = code;
+      var isAndroid = /android/i.test(navigator.userAgent);
+      var deep = 'divideai://join/' + code;
+      var intent = 'intent://join/' + code + '#Intent;scheme=divideai;package=com.divideai.app;S.browser_fallback_url=' + encodeURIComponent(location.href.split('#')[0] + '#sem-app') + ';end';
+      var open = document.getElementById('open');
+      open.href = isAndroid ? intent : deep;
+      if (location.hash !== '#sem-app') {
+        setTimeout(function () { location.href = open.href; }, 300);
+      } else {
+        document.getElementById('hint').textContent = 'Parece que você ainda não tem o app. Baixe acima, instale e depois use o código ' + code + '.';
+      }
+    }
+  </script>
+</body>
+</html>
