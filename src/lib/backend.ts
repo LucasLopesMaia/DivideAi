@@ -8,9 +8,14 @@ import { randomCode, uuid } from './id';
  *  - local: AsyncStorage on this phone only (used when no server is configured, and for the demo)
  */
 
+// The publishable key is meant to be public: tables are locked and all access goes
+// through RPC functions that require the event code (see supabase/schema.sql).
+const DEFAULT_SUPABASE_URL = 'https://toqnzwzenqshbmkhhypb.supabase.co';
+const DEFAULT_SUPABASE_KEY = 'sb_publishable_XzVfUQUQTAiaqsuycz64jQ_M39IrYJ4';
+
 const BUILT_IN: ServerConfig = {
-  url: process.env.EXPO_PUBLIC_SUPABASE_URL ?? '',
-  key: process.env.EXPO_PUBLIC_SUPABASE_KEY ?? '',
+  url: process.env.EXPO_PUBLIC_SUPABASE_URL || DEFAULT_SUPABASE_URL,
+  key: process.env.EXPO_PUBLIC_SUPABASE_KEY || DEFAULT_SUPABASE_KEY,
 };
 
 let cachedConfig: ServerConfig | null | undefined;

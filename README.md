@@ -22,12 +22,9 @@ Cada push na branch `main` gera um APK novo em **Releases** (GitHub Actions):
 3. Em **Project Settings → API** (ou **Data API / API Keys**), copie:
    - **Project URL** (`https://xxxx.supabase.co`)
    - **chave pública** (`anon` ou `sb_publishable_...`) — é segura para ir no app; as tabelas ficam fechadas e o acesso é só por funções que exigem o código do evento.
-4. No GitHub do repositório: **Settings → Secrets and variables → Actions** e crie:
-   - `SUPABASE_URL`
-   - `SUPABASE_KEY`
-5. Rode a action **Build APK** de novo (aba Actions → Build APK → Run workflow).
+4. Coloque os dois valores em `src/lib/backend.ts` (`DEFAULT_SUPABASE_URL` / `DEFAULT_SUPABASE_KEY`) ou crie os secrets `SUPABASE_URL` e `SUPABASE_KEY` no GitHub (eles têm prioridade).
 
-Sem esses secrets o app funciona no modo "só neste celular". Também dá para colar URL e chave em ⚙ Configurações dentro do app.
+Também dá para colar URL e chave em ⚙ Configurações dentro do app.
 
 ### Secrets de assinatura
 
